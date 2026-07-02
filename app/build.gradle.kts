@@ -17,7 +17,7 @@ android {
     namespace = "dev.sanmer.github.artifacts"
 
     defaultConfig {
-        applicationId = "dev.sanmer.github.artifacts.app"
+        applicationId = "dev.sanmer.github.artifacts"
         versionName = "${baseVersionName}.${gitCommitSha}${devSuffix}"
         versionCode = gitCommitNum
         ndk.abiFilters += listOf("arm64-v8a", "x86_64")
@@ -62,7 +62,7 @@ android {
     buildTypes {
         debug {
             // 取消注释即开启构建变体
-            // applicationIdSuffix = ".debug"
+            applicationIdSuffix = ".debug"
             signingConfig = if (useSignKey) {
                 signingConfigs.getByName("sign_key")
             } else {
@@ -76,12 +76,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-        }
-        signingConfig = if (useSignKey) {
+            signingConfig = if (useSignKey) {
                 signingConfigs.getByName("sign_key")
             } else {
                 signingConfigs.getByName("debug")
             }
+        }
         // all {
         //    signingConfig = releaseSigning
         //    buildConfigField("String", "GIT_SHA", "\"$gitCommitSha\"")
