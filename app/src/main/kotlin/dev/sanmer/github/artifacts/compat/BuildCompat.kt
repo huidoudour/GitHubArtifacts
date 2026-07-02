@@ -9,4 +9,7 @@ object BuildCompat {
 
     @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     val atLeastS inline get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+    @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.R)
+    val atLeastR inline get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 }

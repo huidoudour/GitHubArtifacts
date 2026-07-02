@@ -25,3 +25,5 @@ release/
 
 # MacOS
 .DS_Store
+
+*.log
